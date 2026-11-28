@@ -18,12 +18,12 @@ Trainable params (from the saved checkpoints; the target network is not trained,
 - [x] Baseline
 - [x] Online
 - [x] 1 critic
-- [x] 1 wide critic (nish is running this right now)
-- [ ] asymmetric critic
-- [x] Online + 1 critic (nish is running this right now)
-- [x] Online + 1 wide critic (nish is running this right now)
-- [ ] Online + 1 critic + asymmetric critic
-- [ ] Online + 1 wide critic + asymmetric critic
+- [x] 1 wide critic
+- [ ] asymmetric critic (I believe that Shiyu has done this, not yet pushed)
+- [x] Online + 1 critic
+- [x] Online + 1 wide critic
+- [ ] Online + 1 critic + asymmetric critic (I believe that Shiyu has done this, not yet pushed)
+- [ ] Online + 1 wide critic + asymmetric critic (I believe that Shiyu has done this, not yet pushed)
 
 ## Additional Ablations
 - We make 9 main runs to understand the importance of each of our proposed 3 changes
@@ -46,10 +46,3 @@ Trainable params (from the saved checkpoints; the target network is not trained,
     1. Running on Shiyu's local lab setup does not give an exactly fair time comparison to running on AWS.
     2. The asymmetric critic network has a higher input dimension (as the model receives both the clean and noisy observations). As such, the replay buffer size increases. Since FlashSAC has such a massive buffer, we can no longer fit this on GPU. I found that, when running on a g6e.4xlarge instance, in which I moved the replay buffer to CPU to allow us to still use the same L40s GPU, moving the replay buffer to CPU incurs an additional time penalty. 
 - We can do time based statistics for all symmetric runs and look at step based statistics for all assymetric runs. I (Nish) have ran out of AWS credits, so I can not run anything else. THe g6e.4xlarge requires a quota of 16 vCPUs (which I don't believe that anyone else has), so Shiyu will likely have to run all assymetric runs on his lab setup.
-
-## Extras (Not 100% necessary, can be cut if we're short on compute or time)
-- These runs are not absolutely necessary, less important than additional ablations, and can be cut if need be
-    - [ ] Online + asymmetric critic 
-    - [ ] 1 critic + asymmetric critic
-    - [ ] 1 wide critic + asymmetric critic 
-- I think that we should cut these runs
