@@ -33,5 +33,8 @@ Before 15M steps the window arm runs the same algorithm as `buffer_1M`; from 30M
 - `<method>/<task>/<run>/{metrics.csv,config.yaml}`: all 18 runs (`baseline` = our `uniform_d2` sweep, G1 only).
 - `plots/three_arm_G1.png`, `plots/three_arm_stats.csv`: from `python scripts/compare_arms.py`.
 - The team plots also work: `python scripts/plot_results.py --results_dir results/jaehoon --methods baseline buffer_1M window_1to10M`.
-- TensorBoard runs, checkpoints and console logs are not in git (about 225 MB per arm). Ask Jaehoon for them.
+- TensorBoard runs, checkpoints and console logs are not in git. They are in the team Drive folder "Robot Learning Project":
+  [window_1to10M_results_1128-0827.tar.gz](https://drive.google.com/file/d/1hxff0yQ1jWxGbRirn1pceNOFiRdxyodW/view) (225 MB),
+  [buffer_1M_results_1124-0307.tar.gz](https://drive.google.com/file/d/1T-dfXmj6OTY7YitMhL8PxueZpy4AYZUT/view) (224 MB),
+  [uniform_d2_results_1116-0104.tar.gz](https://drive.google.com/file/d/1xGPTz3yNPeRPR2xHt6VpM8CrZe7tng01/view) (445 MB, all 4 tasks).
 - Run it again: `EXP=window_1to10M ENVS="Isaac-Velocity-Flat-G1-v0 Isaac-Velocity-Rough-G1-v0" scripts/run_baseline.sh agent.sampler=window`
