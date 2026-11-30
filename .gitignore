@@ -164,4 +164,5 @@ tmp/**
 models/**
 # full result bundles pulled from AWS (checkpoints, TensorBoard, console logs; ~0.5 GB per batch)
 results/nish_full/
+results/nish_full_old/
 results/rafay_full/

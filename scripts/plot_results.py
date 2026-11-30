@@ -351,27 +351,34 @@ def auc_table(results_dir: list[str], time_key: str, methods: Optional[list[str]
     return rows
 
 
-def write_auc_csv(rows: list[dict], out_path: str) -> None:
-    cols = ["method", "task", "seeds", "auc_steps", "auc_steps_sd", "auc_steps_vs_baseline_pct", "auc_time",
-            "auc_time_sd", "auc_time_vs_baseline_pct", "time_budget_min"]
+def write_auc_csv(rows: list[dict], out_path: str, steps_only: bool = False) -> None:
+    cols = ["method", "task", "seeds", "auc_steps", "auc_steps_sd", "auc_steps_vs_baseline_pct"]
+    if not steps_only:
+        cols += ["auc_time", "auc_time_sd", "auc_time_vs_baseline_pct", "time_budget_min"]
+    kinds = ["auc_steps"] if steps_only else ["auc_steps", "auc_time"]
     with open(out_path, "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(cols + ["auc_steps_per_seed", "auc_time_per_seed"])
+        writer.writerow(cols + [f"{k}_per_seed" for k in kinds])
         for r in rows:
             writer.writerow([r[c] if isinstance(r[c], str) else round(r[c], 4) for c in cols]
-                            + [" ".join(f"{v:.3f}" for v in r["auc_steps_seeds"]),
-                               " ".join(f"{v:.3f}" for v in r["auc_time_seeds"])])
+                            + [" ".join(f"{v:.3f}" for v in r[f"{k}_seeds"]) for k in kinds])
     print(f"saved {out_path}")
 
 
-def plot_auc(rows: list[dict], time_label: str, out_path: str) -> None:
+def plot_auc(rows: list[dict], time_label: Optional[str], out_path: str,
+             what: str = "Area under the eval-return curve", steps_title: str = "Mean return over 0–50M steps",
+             order: Optional[list[str]] = None) -> None:
     """Dot plot: one panel per (AUC kind, task); a row per method with its seeds (small dots) and mean (large marker).
     Dots, not bars: the differences are a few percent of the value, which bars from zero would hide."""
     tasks = [t for t in TASK_ORDER if any(r["task"] == t for r in rows)]
     methods = sorted({r["method"] for r in rows}, key=method_sort_key)
-    kinds = [("auc_steps", "Mean return over 0–50M steps"), ("auc_time", f"Mean return over a common {time_label}")]
+    if order is not None:  # explicit top-to-bottom order (e.g. best first); methods not listed keep the usual order
+        methods = [m for m in order if m in methods] + [m for m in methods if m not in order]
+    kinds = [("auc_steps", steps_title)]
+    if time_label is not None:  # None = steps only (runs from different machines)
+        kinds.append(("auc_time", f"Mean return over a common {time_label}"))
 
-    fig, axes = plt.subplots(len(kinds), len(tasks), figsize=(3.6 * len(tasks), 0.42 * len(methods) * 2 + 2.6),
+    fig, axes = plt.subplots(len(kinds), len(tasks), figsize=(3.6 * len(tasks), 0.42 * len(methods) * len(kinds) + 2.6),
                              squeeze=False, facecolor=SURFACE)
     for i, (key, kind_title) in enumerate(kinds):
         for j, task in enumerate(tasks):
@@ -398,11 +405,13 @@ def plot_auc(rows: list[dict], time_label: str, out_path: str) -> None:
             ax.set_yticks(range(len(methods)))
             ax.set_yticklabels([label(m) for m in reversed(methods)] if j == 0 else [], fontsize=8.5, color=TEXT)
             ax.set_ylim(-0.6, len(methods) - 0.3)
-            budget = next(r["time_budget_min"] for r in rows if r["task"] == task)
+            budget = next(r["time_budget_min"] for r in rows if r["task"] == task) if key == "auc_time" else 0
             ax.set_title(task + (f"  (first {budget:.0f} min)" if key == "auc_time" else ""), color=TEXT,
                          fontsize=10.5, loc="left", fontweight="bold")
             if j == 0:
-                ax.text(0, 1.22, kind_title, transform=ax.transAxes, fontsize=10, color=TEXT_2, va="bottom")
+                ax.annotate(kind_title, xy=(0, 1), xycoords="axes fraction", xytext=(0, 26), textcoords="offset points",
+                            fontsize=10, color=TEXT_2, va="bottom",  # fixed offset, so 1- and 2-row layouts match
+                            annotation_clip=False).set_in_layout(False)  # may be wider than the panel
             ax.grid(True, axis="x", color=GRID, lw=0.8)
             ax.set_axisbelow(True)
             ax.tick_params(colors=TEXT_2, labelsize=8, length=0)
@@ -412,7 +421,7 @@ def plot_auc(rows: list[dict], time_label: str, out_path: str) -> None:
             lo, hi = ax.get_xlim()
             ax.set_xlim(lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo))
     seeds = sorted({r["seeds"] for r in rows})
-    fig.suptitle(f"Area under the eval-return curve (large marker = mean of {'/'.join(map(str, seeds))} seeds, "
+    fig.suptitle(f"{what} (large marker = mean of {'/'.join(map(str, seeds))} seeds, "
                  f"small dots = seeds; % vs. baseline)", color=TEXT, fontsize=12, x=0.01, ha="left",
                  fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.95), h_pad=3.0)
@@ -683,6 +692,9 @@ def main() -> None:
     parser.add_argument("--paper_method", default="baseline", help="which of our methods to compare with the paper")
     parser.add_argument("--speed_seeds", nargs="+", default=["seed1000", "seed2000"],
                         help="run-folder seed prefixes used by the timing figures, or 'all'")
+    parser.add_argument("--steps_only", action="store_true",
+                        help="skip every time-based output (wall-clock curves and AUC, timing diagnostics) and the "
+                             "paper comparison; for runs from different machines, e.g. results/shiyu with results/nish")
     args = parser.parse_args()
 
     out_dir = args.out_dir or os.path.join(args.results_dir[0], "plots")
@@ -699,6 +711,8 @@ def main() -> None:
         ("critic_td_error", "critic/td_abs", "env_step", "Critic TD error |E[Q] − E[target]| (log)",
          "Critic TD error vs. environment steps", {"log_y": True, "note": "normalized-reward units"}),
     ]
+    if args.steps_only:
+        figures = [f for f in figures if f[2] == "env_step"]
     found = False
     for name, y_key, x_key, y_label, title, opts in figures:
         # one figure per actor delay, so d=2 and d=4 runs are never drawn on the same chart
@@ -717,13 +731,13 @@ def main() -> None:
     rows = auc_table(args.results_dir, time_key, args.methods)
     if rows:
         budget_label = "wall-clock budget" if args.time == "wall" else "training-time budget"
-        write_auc_csv(rows, os.path.join(out_dir, f"auc{args.suffix}.csv"))
-        plot_auc(rows, budget_label, os.path.join(out_dir, f"auc{args.suffix}.png"))
+        write_auc_csv(rows, os.path.join(out_dir, f"auc{args.suffix}.csv"), steps_only=args.steps_only)
+        plot_auc(rows, None if args.steps_only else budget_label, os.path.join(out_dir, f"auc{args.suffix}.png"))
 
     # timing diagnostics (d=2), from runs that shared an instance per seed
     seeds = None if args.speed_seeds == ["all"] else args.speed_seeds
-    timing = load_timing(args.results_dir, args.methods, seeds)
-    if not timing and seeds is not None:  # e.g. a folder with only seed 0: fall back to every seed
+    timing = [] if args.steps_only else load_timing(args.results_dir, args.methods, seeds)
+    if not timing and seeds is not None and not args.steps_only:  # e.g. a folder with only seed 0: fall back to every seed
         seeds, timing = None, load_timing(args.results_dir, args.methods, None)
     if timing:
         names = sorted({r["seed"] for r in timing})
@@ -741,7 +755,8 @@ def main() -> None:
              note="below 1 = lower error than the baseline; 5-interval rolling mean")
 
     # our baseline vs. the paper, on the paper's step axis (the logging step)
-    if os.path.exists(args.paper_csv) and (args.methods is None or args.paper_method in args.methods):
+    if not args.steps_only and os.path.exists(args.paper_csv) and (args.methods is None
+                                                                   or args.paper_method in args.methods):
         ours = load(args.results_dir, "avg_return", "env_step")
         rows = paper_comparison(ours, load_paper(args.paper_csv), args.paper_method)
         if rows:

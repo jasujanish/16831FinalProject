@@ -19,11 +19,11 @@ Trainable params (from the saved checkpoints; the target network is not trained,
 - [x] Online
 - [x] 1 critic
 - [x] 1 wide critic
-- [ ] asymmetric critic (I believe that Shiyu has done this, not yet pushed)
+- [x] asymmetric critic (`results/shiyu`, RTX 4090: step-based comparisons only)
 - [x] Online + 1 critic
 - [x] Online + 1 wide critic
-- [ ] Online + 1 critic + asymmetric critic (I believe that Shiyu has done this, not yet pushed)
-- [ ] Online + 1 wide critic + asymmetric critic (I believe that Shiyu has done this, not yet pushed)
+- [x] Online + 1 critic + asymmetric critic (`results/shiyu`, RTX 4090: step-based comparisons only)
+- [x] Online + 1 wide critic + asymmetric critic (`results/shiyu`, RTX 4090: step-based comparisons only)
 
 ## Additional Ablations
 - We make 9 main runs to understand the importance of each of our proposed 3 changes

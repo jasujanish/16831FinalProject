@@ -122,8 +122,15 @@ trained policy takes the same inputs as before.
   group was always false, and the combined observation shape was built by concatenating two shape tuples.
 - A task that already defines its own `critic` group is not supported yet (`privileged_critic=true` raises).
 
-H1, 3 seeds, 50M steps, final return (mean ± s.e.) against `uniform_d2`: Flat-H1 40.04 ± 0.34 vs. 38.72 ± 0.59,
-Rough-H1 31.51 ± 0.26 vs. 28.12 ± 0.63; about 6–10% fewer env steps per second. G1 has not been run.
+Final return after 50M steps, mean ± s.d. over 3 seeds (runs and plots in `results/shiyu`, baseline from
+`results/nish`):
+
+| Task | Baseline | Baseline + asym. critic | Difference |
+|---|---|---|---|
+| Flat-G1 | 36.96 ± 0.49 | 38.30 ± 0.39 | +1.34 |
+| Rough-G1 | 40.04 ± 1.13 | 45.09 ± 0.54 | +5.05 |
+| Flat-H1 | 38.53 ± 0.15 | 40.04 ± 0.34 | +1.51 |
+| Rough-H1 | 27.60 ± 0.98 | 31.51 ± 0.26 | +3.91 |
 
 ## Logs
 
