@@ -1,5 +1,5 @@
 import copy
-from typing import Any, Optional, Union, cast
+from typing import Any, Callable, Optional, Union, cast
 
 import gymnasium as gym
 import numpy as np
@@ -76,6 +76,8 @@ class IsaacLabVectorEnv(
         follow_robot (bool): If True, the camera follows the robot of the first environment.
         privileged_critic (bool): If True, add a noise-free `critic` observation group (see
             `add_privileged_critic_group`). Use together with `agent.asymmetric_observation=true`.
+        env_cfg_hook (callable): Optional. Called with the parsed env config before the env is made, to change it
+            (e.g. held-out terrain or dynamics in scripts/eval_ood.py). None leaves the config as registered.
     """
 
     def __init__(
@@ -91,6 +93,7 @@ class IsaacLabVectorEnv(
         video_length: int = 500,
         follow_robot: bool = False,
         privileged_critic: bool = False,
+        env_cfg_hook: Optional[Callable[[Any], None]] = None,
     ):
         from isaaclab.app import AppLauncher
 
@@ -121,6 +124,8 @@ class IsaacLabVectorEnv(
             env_cfg.viewer.origin_type = "asset_root"
             env_cfg.viewer.asset_name = "robot"
             env_cfg.viewer.env_index = 0
+        if env_cfg_hook is not None:
+            env_cfg_hook(env_cfg)
         self.envs = gym.make(env_name, cfg=env_cfg, render_mode="rgb_array" if record_video else None)
 
         self._video_recorder: Optional[Any] = None
@@ -257,6 +262,7 @@ def make_isaaclab_env(
     video_length: int = 500,
     follow_robot: bool = False,
     privileged_critic: bool = False,
+    env_cfg_hook: Optional[Callable[[Any], None]] = None,
 ) -> IsaacLabVectorEnv:
     if env_name not in ACTION_BOUNDS:
         print(f"Action bounds not defined for {env_name}; using default value 1.0.")
@@ -273,5 +279,6 @@ def make_isaaclab_env(
         video_length=video_length,
         follow_robot=follow_robot,
         privileged_critic=privileged_critic,
+        env_cfg_hook=env_cfg_hook,
     )
     return env

@@ -1,0 +1,66 @@
+[Fri Dec  4 06:05:08 UTC 2026] start baseline seed0-1115-172333 train
+[Fri Dec  4 06:07:12 UTC 2026] end baseline seed0-1115-172333 train exit=0 complete=yes
+[Fri Dec  4 06:07:12 UTC 2026] start baseline seed0-1115-172333 stairs_tall
+[Fri Dec  4 06:08:14 UTC 2026] end baseline seed0-1115-172333 stairs_tall exit=0 complete=yes
+[Fri Dec  4 06:08:14 UTC 2026] start baseline seed0-1115-172333 slopes_steep
+[Fri Dec  4 06:09:26 UTC 2026] end baseline seed0-1115-172333 slopes_steep exit=0 complete=yes
+[Fri Dec  4 06:09:26 UTC 2026] start baseline seed0-1115-172333 waves
+[Fri Dec  4 06:10:35 UTC 2026] end baseline seed0-1115-172333 waves exit=0 complete=yes
+[Fri Dec  4 06:10:35 UTC 2026] start baseline seed0-1115-172333 obstacles
+[Fri Dec  4 06:11:43 UTC 2026] end baseline seed0-1115-172333 obstacles exit=0 complete=yes
+[Fri Dec  4 06:11:43 UTC 2026] start baseline seed0-1115-172333 friction_low
+[Fri Dec  4 06:12:46 UTC 2026] end baseline seed0-1115-172333 friction_low exit=0 complete=yes
+[Fri Dec  4 06:12:46 UTC 2026] start baseline seed0-1115-172333 payload
+[Fri Dec  4 06:13:49 UTC 2026] end baseline seed0-1115-172333 payload exit=0 complete=yes
+[Fri Dec  4 06:13:49 UTC 2026] start baseline seed0-1115-172333 pushes
+[Fri Dec  4 06:14:51 UTC 2026] end baseline seed0-1115-172333 pushes exit=0 complete=yes
+[Fri Dec  4 06:14:51 UTC 2026] start baseline seed0-1115-172333 weak_motors
+[Fri Dec  4 06:15:53 UTC 2026] end baseline seed0-1115-172333 weak_motors exit=0 complete=yes
+[Fri Dec  4 06:15:53 UTC 2026] start baseline seed0-1115-172333 fast
+[Fri Dec  4 06:16:57 UTC 2026] end baseline seed0-1115-172333 fast exit=0 complete=yes
+[Fri Dec  4 06:16:57 UTC 2026] start baseline seed0-1115-172333 sideways
+[Fri Dec  4 06:18:08 UTC 2026] end baseline seed0-1115-172333 sideways exit=0 complete=yes
+[Fri Dec  4 06:18:08 UTC 2026] start baseline seed1000-1115-194846 train
+[Fri Dec  4 06:19:16 UTC 2026] end baseline seed1000-1115-194846 train exit=0 complete=yes
+[Fri Dec  4 06:19:16 UTC 2026] start baseline seed1000-1115-194846 stairs_tall
+[Fri Dec  4 06:20:26 UTC 2026] end baseline seed1000-1115-194846 stairs_tall exit=0 complete=yes
+[Fri Dec  4 06:20:26 UTC 2026] start baseline seed1000-1115-194846 slopes_steep
+[Fri Dec  4 06:21:32 UTC 2026] end baseline seed1000-1115-194846 slopes_steep exit=0 complete=yes
+[Fri Dec  4 06:21:32 UTC 2026] start baseline seed1000-1115-194846 waves
+[Fri Dec  4 06:22:35 UTC 2026] end baseline seed1000-1115-194846 waves exit=0 complete=yes
+[Fri Dec  4 06:22:35 UTC 2026] start baseline seed1000-1115-194846 obstacles
+[Fri Dec  4 06:23:38 UTC 2026] end baseline seed1000-1115-194846 obstacles exit=0 complete=yes
+[Fri Dec  4 06:23:38 UTC 2026] start baseline seed1000-1115-194846 friction_low
+[Fri Dec  4 06:24:41 UTC 2026] end baseline seed1000-1115-194846 friction_low exit=0 complete=yes
+[Fri Dec  4 06:24:41 UTC 2026] start baseline seed1000-1115-194846 payload
+[Fri Dec  4 06:25:42 UTC 2026] end baseline seed1000-1115-194846 payload exit=0 complete=yes
+[Fri Dec  4 06:25:42 UTC 2026] start baseline seed1000-1115-194846 pushes
+[Fri Dec  4 06:26:45 UTC 2026] end baseline seed1000-1115-194846 pushes exit=0 complete=yes
+[Fri Dec  4 06:26:45 UTC 2026] start baseline seed1000-1115-194846 weak_motors
+[Fri Dec  4 06:27:47 UTC 2026] end baseline seed1000-1115-194846 weak_motors exit=0 complete=yes
+[Fri Dec  4 06:27:47 UTC 2026] start baseline seed1000-1115-194846 fast
+[Fri Dec  4 06:28:51 UTC 2026] end baseline seed1000-1115-194846 fast exit=0 complete=yes
+[Fri Dec  4 06:28:51 UTC 2026] start baseline seed1000-1115-194846 sideways
+[Fri Dec  4 06:29:57 UTC 2026] end baseline seed1000-1115-194846 sideways exit=0 complete=yes
+[Fri Dec  4 06:29:57 UTC 2026] start baseline seed2000-1115-225030 train
+[Fri Dec  4 06:30:58 UTC 2026] end baseline seed2000-1115-225030 train exit=0 complete=yes
+[Fri Dec  4 06:30:58 UTC 2026] start baseline seed2000-1115-225030 stairs_tall
+[Fri Dec  4 06:31:58 UTC 2026] end baseline seed2000-1115-225030 stairs_tall exit=0 complete=yes
+[Fri Dec  4 06:31:58 UTC 2026] start baseline seed2000-1115-225030 slopes_steep
+[Fri Dec  4 06:33:00 UTC 2026] end baseline seed2000-1115-225030 slopes_steep exit=0 complete=yes
+[Fri Dec  4 06:33:00 UTC 2026] start baseline seed2000-1115-225030 waves
+[Fri Dec  4 06:34:03 UTC 2026] end baseline seed2000-1115-225030 waves exit=0 complete=yes
+[Fri Dec  4 06:34:03 UTC 2026] start baseline seed2000-1115-225030 obstacles
+[Fri Dec  4 06:35:05 UTC 2026] end baseline seed2000-1115-225030 obstacles exit=0 complete=yes
+[Fri Dec  4 06:35:05 UTC 2026] start baseline seed2000-1115-225030 friction_low
+[Fri Dec  4 06:36:08 UTC 2026] end baseline seed2000-1115-225030 friction_low exit=0 complete=yes
+[Fri Dec  4 06:36:08 UTC 2026] start baseline seed2000-1115-225030 payload
+[Fri Dec  4 06:37:10 UTC 2026] end baseline seed2000-1115-225030 payload exit=0 complete=yes
+[Fri Dec  4 06:37:10 UTC 2026] start baseline seed2000-1115-225030 pushes
+[Fri Dec  4 06:38:12 UTC 2026] end baseline seed2000-1115-225030 pushes exit=0 complete=yes
+[Fri Dec  4 06:38:12 UTC 2026] start baseline seed2000-1115-225030 weak_motors
+[Fri Dec  4 06:39:13 UTC 2026] end baseline seed2000-1115-225030 weak_motors exit=0 complete=yes
+[Fri Dec  4 06:39:13 UTC 2026] start baseline seed2000-1115-225030 fast
+[Fri Dec  4 06:40:16 UTC 2026] end baseline seed2000-1115-225030 fast exit=0 complete=yes
+[Fri Dec  4 06:40:16 UTC 2026] start baseline seed2000-1115-225030 sideways
+[Fri Dec  4 06:41:22 UTC 2026] end baseline seed2000-1115-225030 sideways exit=0 complete=yes
